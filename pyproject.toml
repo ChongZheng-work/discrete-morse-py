@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discrete-morse"
+version = "0.1.0"
+description = "Computational discrete Morse theory: gradient fields, Morse complexes, Morse ensemble polynomials and their recurrences, odd-theta detection"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Chong Zheng" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["discrete Morse theory", "topology", "simplicial complex", "homology", "combinatorics", "topological data analysis"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Intended Audience :: Science/Research",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.6"]
+notebook = ["matplotlib", "nbclient", "nbformat", "ipykernel"]
+
+[project.urls]
+Homepage = "https://github.com/ChongZheng-work/discrete-morse-py"
+"Lean formalization" = "https://github.com/ChongZheng-work/discrete-morse-lean"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
